@@ -1,0 +1,40 @@
+# Car geometry and anything containing it: published by Voyager/AirShaper with no licence stated.
+# Rebuild with scripts/prep_geometry.py and scripts/make_design_file.py.
+*.stl
+*.obj
+*.blend
+*.blend[0-9]*
+
+# OpenFOAM meshes, results and logs (large; rebuilt by Allmesh and Allrun).
+# 0.orig/, system/ and constant/*Properties are tracked.
+cases/*/processor*/
+cases/*/[0-9]*/
+!cases/*/0.orig/
+cases/*/constant/polyMesh/
+cases/*/constant/triSurface/
+cases/*/constant/extendedFeatureEdgeMesh/
+cases/*/postProcessing/
+cases/*/VTK/
+cases/*/log.*
+cases/*/core
+cases/*/dynamicCode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editor and OS clutter
+.vscode/
+.DS_Store
+*:Zone.Identifier
+
+# LaTeX build files (for the report)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out

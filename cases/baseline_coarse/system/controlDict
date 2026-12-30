@@ -1,0 +1,134 @@
+FoamFile
+{
+    version 2.0;
+    format  ascii;
+    class   dictionary;
+    object  controlDict;
+}
+
+application     simpleFoam;
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         3000;
+deltaT          1;
+writeControl    timeStep;
+writeInterval   500;
+purgeWrite      2;
+writeFormat     binary;
+writePrecision  8;
+timeFormat      general;
+runTimeModifiable true;
+
+functions
+{
+    car
+    {
+        type            forceCoeffs;
+        libs            (forces);
+        writeControl    timeStep;
+        writeInterval   1;
+        log             no;
+        patches         (car);
+        rho             rhoInf;
+        rhoInf          1.225;
+        magUInf         55.5556;
+        dragDir         (1 0 0);
+        liftDir         (0 0 1);
+        pitchAxis       (0 1 0);
+        CofR            (1.7237 0 0);   // mid-wheelbase, on the ground
+        lRef            3.4474;         // wheelbase, so Cl(f) and Cl(r) are axle loads
+        Aref            0.8514;         // HALF frontal area: coefficients equal full-car values
+    }
+
+    frontWing
+    {
+        type            forceCoeffs;
+        libs            (forces);
+        writeControl    timeStep;
+        writeInterval   1;
+        log             no;
+        patches         (front_wing);
+        rho             rhoInf;
+        rhoInf          1.225;
+        magUInf         55.5556;
+        dragDir         (1 0 0);
+        liftDir         (0 0 1);
+        pitchAxis       (0 1 0);
+        CofR            (1.7237 0 0);   // mid-wheelbase, on the ground
+        lRef            3.4474;         // wheelbase, so Cl(f) and Cl(r) are axle loads
+        Aref            0.8514;         // HALF frontal area: coefficients equal full-car values
+    }
+
+    rearWing
+    {
+        type            forceCoeffs;
+        libs            (forces);
+        writeControl    timeStep;
+        writeInterval   1;
+        log             no;
+        patches         (rear_wing swan_neck);
+        rho             rhoInf;
+        rhoInf          1.225;
+        magUInf         55.5556;
+        dragDir         (1 0 0);
+        liftDir         (0 0 1);
+        pitchAxis       (0 1 0);
+        CofR            (1.7237 0 0);   // mid-wheelbase, on the ground
+        lRef            3.4474;         // wheelbase, so Cl(f) and Cl(r) are axle loads
+        Aref            0.8514;         // HALF frontal area: coefficients equal full-car values
+    }
+
+    bodyFloor
+    {
+        type            forceCoeffs;
+        libs            (forces);
+        writeControl    timeStep;
+        writeInterval   1;
+        log             no;
+        patches         (body strakes);
+        rho             rhoInf;
+        rhoInf          1.225;
+        magUInf         55.5556;
+        dragDir         (1 0 0);
+        liftDir         (0 0 1);
+        pitchAxis       (0 1 0);
+        CofR            (1.7237 0 0);   // mid-wheelbase, on the ground
+        lRef            3.4474;         // wheelbase, so Cl(f) and Cl(r) are axle loads
+        Aref            0.8514;         // HALF frontal area: coefficients equal full-car values
+    }
+
+    wheels
+    {
+        type            forceCoeffs;
+        libs            (forces);
+        writeControl    timeStep;
+        writeInterval   1;
+        log             no;
+        patches         (tyre_front_right tyre_rear_right rim_front_right rim_rear_right);
+        rho             rhoInf;
+        rhoInf          1.225;
+        magUInf         55.5556;
+        dragDir         (1 0 0);
+        liftDir         (0 0 1);
+        pitchAxis       (0 1 0);
+        CofR            (1.7237 0 0);   // mid-wheelbase, on the ground
+        lRef            3.4474;         // wheelbase, so Cl(f) and Cl(r) are axle loads
+        Aref            0.8514;         // HALF frontal area: coefficients equal full-car values
+    }
+
+    residuals { type solverInfo; libs (utilityFunctionObjects); fields (U p k omega); }
+    yPlus     { type yPlus; libs (fieldFunctionObjects); writeControl writeTime; }
+    average
+    {
+        type      fieldAverage;
+        libs      (fieldFunctionObjects);
+        timeStart 2000;
+        writeControl writeTime;
+        fields
+        (
+            U { mean on; prime2Mean off; base time; }
+            p { mean on; prime2Mean off; base time; }
+        );
+    }
+}

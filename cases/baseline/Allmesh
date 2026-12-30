@@ -1,0 +1,44 @@
+#!/bin/bash
+# Usage: ./Allmesh [coarse|medium|fine]      default: fine
+#        GEOMETRY=/path/to/stl/folder ./Allmesh    mesh a design variant
+#
+# Only the base cell changes between presets; levels, boxes and layers are shared,
+# so the three meshes form a consistent family for a grid convergence study.
+#   coarse  1.000 m base, 15.6 mm body, 7.8 mm wings
+#   medium  0.667 m base, 10.4 mm body, 5.2 mm wings
+#   fine    0.500 m base,  7.8 mm body, 3.9 mm wings
+cd "${0%/*}" || exit 1
+preset=${1:-fine}
+case $preset in
+    coarse) cells="42 8 8" ;;
+    medium) cells="63 12 12" ;;
+    fine)   cells="84 16 16" ;;
+    *) echo "Unknown preset '$preset'. Usage: ./Allmesh [coarse|medium|fine]"; exit 1 ;;
+esac
+if [ -n "$(ls -d processor0/[1-9]* 2>/dev/null)" ] && [ "$FORCE" != 1 ]; then
+    echo "This case has solver results, which remeshing would delete."
+    echo "Copy the case for another mesh, or use FORCE=1 ./Allmesh $preset"
+    exit 1
+fi
+
+[ -n "$WM_PROJECT" ] || source /usr/lib/openfoam/openfoam2312/etc/bashrc
+set -eo pipefail
+GEOMETRY=${GEOMETRY:-../../geometry/prepared/half}
+ls "$GEOMETRY"/*.stl > /dev/null || { echo "No STL files in $GEOMETRY"; exit 1; }
+np=$(foamDictionary -entry numberOfSubdomains -value system/decomposeParDict)
+run() { echo "$(date +%T)  $*"; "$@" > "log.$name" 2>&1 || { tail -30 "log.$name"; echo "FAILED: see log.$name"; exit 1; }; }
+
+rm -rf constant/triSurface constant/extendedFeatureEdgeMesh constant/polyMesh processor* postProcessing log.*
+mkdir -p constant/triSurface
+cp "$GEOMETRY"/*.stl constant/triSurface/
+read -r nx ny nz <<< "$cells"
+sed -i -E "s/^nx .*/nx $nx;/; s/^ny .*/ny $ny;/; s/^nz .*/nz $nz;/" system/blockMeshDict
+echo "Preset: $preset ($cells)"
+
+name=blockMesh              run blockMesh
+name=surfaceFeatureExtract  run surfaceFeatureExtract
+name=decomposePar           run decomposePar -force
+name=snappyHexMesh          run mpirun -np "$np" snappyHexMesh -parallel -overwrite
+name=renumberMesh           run mpirun -np "$np" renumberMesh -parallel -overwrite -constant
+name=checkMesh              run mpirun -np "$np" checkMesh -parallel -constant
+grep -E "^ *cells:|\*\*\*|Mesh OK|Failed|on-ortho" log.checkMesh

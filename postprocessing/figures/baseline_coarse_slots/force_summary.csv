@@ -1,0 +1,7 @@
+case,cells,iterations,coefficient,mean,std,std_error,drift,airshaper
+baseline_coarse_slots,1557897,420-919,Cd,0.88024,0.00652,0.00154,0.00288,0.9100
+baseline_coarse_slots,1557897,420-919,Cl,-1.36560,0.02424,0.00393,0.00291,-2.4370
+baseline_coarse_slots,1557897,420-919,Cl(f),-0.55031,0.01578,0.00538,0.01842,-0.8780
+baseline_coarse_slots,1557897,420-919,Cl(r),-0.81529,0.01834,0.00405,-0.01551,-1.5590
+baseline_coarse_slots,1557897,420-919,FB,40.29732,0.87750,0.32903,-1.26414,36.0000
+baseline_coarse_slots,1557897,420-919,LD,1.55148,0.02955,0.00449,-0.00833,2.6780

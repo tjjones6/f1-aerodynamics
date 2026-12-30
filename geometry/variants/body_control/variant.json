@@ -1,0 +1,58 @@
+{
+  "source": "geometry/design/car_design.blend",
+  "changed": [
+    "body",
+    "strakes"
+  ],
+  "parts": {
+    "body": {
+      "triangles": 296384,
+      "open_edges": 0,
+      "min": [
+        -1.3125,
+        -0.7668,
+        0.0256
+      ],
+      "max": [
+        3.7892,
+        0.7668,
+        0.9819
+      ],
+      "baseline_min": [
+        -1.3126,
+        -0.7668,
+        0.0258
+      ],
+      "baseline_max": [
+        3.7889,
+        0.7668,
+        0.9817
+      ]
+    },
+    "strakes": {
+      "triangles": 40192,
+      "open_edges": 0,
+      "min": [
+        0.6015,
+        0.2429,
+        0.0365
+      ],
+      "max": [
+        1.8308,
+        0.7391,
+        0.3483
+      ],
+      "baseline_min": [
+        0.5999,
+        0.2429,
+        0.0366
+      ],
+      "baseline_max": [
+        1.8306,
+        0.7391,
+        0.3552
+      ]
+    }
+  },
+  "warnings": []
+}

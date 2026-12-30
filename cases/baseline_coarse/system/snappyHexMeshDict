@@ -1,0 +1,169 @@
+FoamFile
+{
+    version 2.0;
+    format  ascii;
+    class   dictionary;
+    object  snappyHexMeshDict;
+}
+
+castellatedMesh true;
+snap            true;
+addLayers       true;
+
+geometry
+{
+    body.stl { type triSurfaceMesh; name body; }
+    front_wing.stl { type triSurfaceMesh; name front_wing; }
+    rear_wing.stl { type triSurfaceMesh; name rear_wing; }
+    swan_neck.stl { type triSurfaceMesh; name swan_neck; }
+    strakes.stl { type triSurfaceMesh; name strakes; }
+    mirrors.stl { type triSurfaceMesh; name mirrors; }
+    driver_helmet.stl { type triSurfaceMesh; name driver_helmet; }
+    cockpit.stl { type triSurfaceMesh; name cockpit; }
+    details.stl { type triSurfaceMesh; name details; }
+    suspension_front.stl { type triSurfaceMesh; name suspension_front; }
+    suspension_rear.stl { type triSurfaceMesh; name suspension_rear; }
+    brake_ducts_front.stl { type triSurfaceMesh; name brake_ducts_front; }
+    brake_ducts_rear.stl { type triSurfaceMesh; name brake_ducts_rear; }
+    rear_structure.stl { type triSurfaceMesh; name rear_structure; }
+    rim_front_right.stl { type triSurfaceMesh; name rim_front_right; }
+    rim_rear_right.stl { type triSurfaceMesh; name rim_rear_right; }
+    tyre_front_right.stl { type triSurfaceMesh; name tyre_front_right; }
+    tyre_rear_right.stl { type triSurfaceMesh; name tyre_rear_right; }
+
+    farWake    { type searchableBox; min (-4 -1 -1); max (16 3 2.5); }
+    wake       { type searchableBox; min (-2.5 -1 -1); max (9 1.8 1.8); }
+    car        { type searchableBox; min (-1.6 -1 -1); max (4.8 1.25 1.25); }
+    frontWing  { type searchableBox; min (-1.4 -1 -1); max (-0.4 1.05 0.4); }
+    rearWing   { type searchableBox; min (3.4 -1 0.3); max (4.6 0.75 1.05); }
+    underfloor { type searchableBox; min (0.4 -1 -1); max (4.0 0.85 0.09); }
+}
+
+castellatedMeshControls
+{
+    maxLocalCells        2000000;
+    maxGlobalCells       9000000;   // about the limit for 11 GB of RAM
+    minRefinementCells   20;
+    maxLoadUnbalance     0.10;
+    nCellsBetweenLevels  3;
+    resolveFeatureAngle  30;
+    allowFreeStandingZoneFaces true;
+    locationInMesh       (-6.03 3.01 3.02);
+
+    features
+    (
+        { file "body.eMesh"; level 7; }
+        { file "front_wing.eMesh"; level 7; }
+        { file "rear_wing.eMesh"; level 7; }
+        { file "swan_neck.eMesh"; level 7; }
+        { file "strakes.eMesh"; level 7; }
+        { file "mirrors.eMesh"; level 7; }
+        { file "brake_ducts_front.eMesh"; level 6; }
+        { file "brake_ducts_rear.eMesh"; level 7; }
+        { file "rear_structure.eMesh"; level 6; }
+    );
+
+    // Cell size: level 5 = 15.6 mm, 6 = 7.8 mm, 7 = 3.9 mm, 8 = 2 mm
+    refinementSurfaces
+    {
+        body               { level (6 7); patchInfo { type wall; inGroups (car); } }
+        front_wing         { level (7 7); patchInfo { type wall; inGroups (car); } }
+        rear_wing          { level (7 7); patchInfo { type wall; inGroups (car); } }
+        swan_neck          { level (7 7); patchInfo { type wall; inGroups (car); } }
+        strakes            { level (7 7); patchInfo { type wall; inGroups (car); } }
+        mirrors            { level (6 7); patchInfo { type wall; inGroups (car); } }
+        driver_helmet      { level (5 6); patchInfo { type wall; inGroups (car); } }
+        cockpit            { level (5 6); patchInfo { type wall; inGroups (car); } }
+        details            { level (6 7); patchInfo { type wall; inGroups (car); } }
+        suspension_front   { level (6 7); patchInfo { type wall; inGroups (car); } }
+        suspension_rear    { level (6 7); patchInfo { type wall; inGroups (car); } }
+        brake_ducts_front  { level (6 6); patchInfo { type wall; inGroups (car); } }
+        brake_ducts_rear   { level (6 7); patchInfo { type wall; inGroups (car); } }
+        rear_structure     { level (6 6); patchInfo { type wall; inGroups (car); } }
+        rim_front_right    { level (5 6); patchInfo { type wall; inGroups (car); } }
+        rim_rear_right     { level (5 6); patchInfo { type wall; inGroups (car); } }
+        tyre_front_right   { level (5 6); patchInfo { type wall; inGroups (car); } }
+        tyre_rear_right    { level (5 6); patchInfo { type wall; inGroups (car); } }
+    }
+
+    refinementRegions
+    {
+        farWake    { mode inside; levels ((1e15 2)); }
+        wake       { mode inside; levels ((1e15 3)); }
+        car        { mode inside; levels ((1e15 4)); }
+        frontWing  { mode inside; levels ((1e15 5)); }
+        rearWing   { mode inside; levels ((1e15 5)); }
+        underfloor { mode inside; levels ((1e15 6)); }
+    }
+}
+
+snapControls
+{
+    nSmoothPatch 3;
+    tolerance    2;
+    nSolveIter   50;
+    nRelaxIter   5;
+    nFeatureSnapIter 10;
+    implicitFeatureSnap    true;
+    explicitFeatureSnap    true;
+    multiRegionFeatureSnap false;
+}
+
+addLayersControls
+{
+    relativeSizes       true;
+    expansionRatio      1.3;
+    finalLayerThickness 0.4;
+    minThickness        0.1;
+    layers
+    {
+        body               { nSurfaceLayers 3; }
+        front_wing         { nSurfaceLayers 3; }
+        rear_wing          { nSurfaceLayers 3; }
+        swan_neck          { nSurfaceLayers 3; }
+        strakes            { nSurfaceLayers 3; }
+        mirrors            { nSurfaceLayers 3; }
+        driver_helmet      { nSurfaceLayers 2; }
+        suspension_front   { nSurfaceLayers 2; }
+        suspension_rear    { nSurfaceLayers 2; }
+        brake_ducts_front  { nSurfaceLayers 2; }
+        brake_ducts_rear   { nSurfaceLayers 2; }
+        rear_structure     { nSurfaceLayers 2; }
+        tyre_front_right   { nSurfaceLayers 2; }
+        tyre_rear_right    { nSurfaceLayers 2; }
+    }
+    nGrow                     0;
+    featureAngle              130;
+    slipFeatureAngle          30;
+    nRelaxIter                5;
+    nSmoothSurfaceNormals     1;
+    nSmoothNormals            3;
+    nSmoothThickness          10;
+    maxFaceThicknessRatio     0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle        90;
+    nBufferCellsNoExtrude     0;
+    nLayerIter                30;
+    nRelaxedIter              20;
+}
+
+meshQualityControls
+{
+    maxNonOrtho         65;
+    maxBoundarySkewness 4;
+    maxInternalSkewness 4;
+    maxConcave          80;
+    minVol              1e-14;
+    minTetQuality       1e-15;
+    minArea             -1;
+    minTwist            0.02;
+    minDeterminant      0.001;
+    minFaceWeight       0.05;
+    minVolRatio         0.01;
+    minTriangleTwist    -1;
+    nSmoothScale        4;
+    errorReduction      0.75;
+    relaxed { maxNonOrtho 75; }
+}
+
+mergeTolerance 1e-6;

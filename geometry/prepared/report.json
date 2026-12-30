@@ -1,0 +1,241 @@
+{
+  "input": "Voyager-AirShaper-F1-Aero-Update2.stl",
+  "triangles": 1303650,
+  "tyre_sink_mm": 3.0,
+  "groups": {
+    "body": {
+      "parts": 1,
+      "triangles_in": 126937,
+      "triangles_out": 126937,
+      "holes_filled": 0,
+      "open_edges_left": 941,
+      "in_half": true
+    },
+    "brake_ducts_front": {
+      "parts": 2,
+      "triangles_in": 7882,
+      "triangles_out": 7882,
+      "holes_filled": 0,
+      "open_edges_left": 174,
+      "in_half": true
+    },
+    "brake_ducts_rear": {
+      "parts": 6,
+      "triangles_in": 7906,
+      "triangles_out": 7906,
+      "holes_filled": 0,
+      "open_edges_left": 574,
+      "in_half": true
+    },
+    "cockpit": {
+      "parts": 388,
+      "triangles_in": 98836,
+      "triangles_out": 99536,
+      "holes_filled": 48,
+      "open_edges_left": 10994,
+      "in_half": true
+    },
+    "details": {
+      "parts": 70,
+      "triangles_in": 23942,
+      "triangles_out": 23961,
+      "holes_filled": 3,
+      "open_edges_left": 2465,
+      "in_half": true
+    },
+    "driver_helmet": {
+      "parts": 51,
+      "triangles_in": 393727,
+      "triangles_out": 393862,
+      "holes_filled": 109,
+      "open_edges_left": 3236,
+      "in_half": true
+    },
+    "front_wing": {
+      "parts": 18,
+      "triangles_in": 55216,
+      "triangles_out": 55216,
+      "holes_filled": 0,
+      "open_edges_left": 478,
+      "in_half": true
+    },
+    "mirrors": {
+      "parts": 2,
+      "triangles_in": 27594,
+      "triangles_out": 27594,
+      "holes_filled": 0,
+      "open_edges_left": 0,
+      "in_half": true
+    },
+    "rear_structure": {
+      "parts": 55,
+      "triangles_in": 7657,
+      "triangles_out": 7657,
+      "holes_filled": 0,
+      "open_edges_left": 993,
+      "in_half": true
+    },
+    "rear_wing": {
+      "parts": 52,
+      "triangles_in": 22024,
+      "triangles_out": 22040,
+      "holes_filled": 1,
+      "open_edges_left": 770,
+      "in_half": true
+    },
+    "rim_front_left": {
+      "parts": 4,
+      "triangles_in": 102127,
+      "triangles_out": 102151,
+      "holes_filled": 13,
+      "open_edges_left": 897,
+      "in_half": false
+    },
+    "rim_front_right": {
+      "parts": 4,
+      "triangles_in": 102131,
+      "triangles_out": 102155,
+      "holes_filled": 13,
+      "open_edges_left": 897,
+      "in_half": true
+    },
+    "rim_rear_left": {
+      "parts": 3,
+      "triangles_in": 101647,
+      "triangles_out": 101651,
+      "holes_filled": 2,
+      "open_edges_left": 789,
+      "in_half": false
+    },
+    "rim_rear_right": {
+      "parts": 3,
+      "triangles_in": 101653,
+      "triangles_out": 101657,
+      "holes_filled": 2,
+      "open_edges_left": 789,
+      "in_half": true
+    },
+    "strakes": {
+      "parts": 4,
+      "triangles_in": 49470,
+      "triangles_out": 49470,
+      "holes_filled": 0,
+      "open_edges_left": 4,
+      "in_half": true
+    },
+    "suspension_front": {
+      "parts": 14,
+      "triangles_in": 42009,
+      "triangles_out": 42013,
+      "holes_filled": 2,
+      "open_edges_left": 1225,
+      "in_half": true
+    },
+    "suspension_rear": {
+      "parts": 6,
+      "triangles_in": 3704,
+      "triangles_out": 3704,
+      "holes_filled": 0,
+      "open_edges_left": 248,
+      "in_half": true
+    },
+    "swan_neck": {
+      "parts": 1,
+      "triangles_in": 3588,
+      "triangles_out": 3588,
+      "holes_filled": 0,
+      "open_edges_left": 0,
+      "in_half": true
+    },
+    "tyre_front_left": {
+      "parts": 1,
+      "triangles_in": 6400,
+      "triangles_out": 6528,
+      "holes_filled": 0,
+      "open_edges_left": 0,
+      "in_half": false
+    },
+    "tyre_front_right": {
+      "parts": 1,
+      "triangles_in": 6400,
+      "triangles_out": 6528,
+      "holes_filled": 0,
+      "open_edges_left": 0,
+      "in_half": true
+    },
+    "tyre_rear_left": {
+      "parts": 1,
+      "triangles_in": 6400,
+      "triangles_out": 6528,
+      "holes_filled": 0,
+      "open_edges_left": 0,
+      "in_half": false
+    },
+    "tyre_rear_right": {
+      "parts": 1,
+      "triangles_in": 6400,
+      "triangles_out": 6528,
+      "holes_filled": 0,
+      "open_edges_left": 0,
+      "in_half": true
+    }
+  },
+  "wheels": {
+    "tyre_front_left": {
+      "centre": [
+        0.0,
+        -0.80844,
+        0.36261
+      ],
+      "radius": 0.36561,
+      "axis_estimate": [
+        0.0,
+        0.9981,
+        -0.061
+      ],
+      "omega_rad_s": -151.95
+    },
+    "tyre_front_right": {
+      "centre": [
+        0.0,
+        0.80844,
+        0.36261
+      ],
+      "radius": 0.36561,
+      "axis_estimate": [
+        -0.0,
+        0.9981,
+        0.061
+      ],
+      "omega_rad_s": -151.95
+    },
+    "tyre_rear_left": {
+      "centre": [
+        3.44742,
+        -0.76304,
+        0.35986
+      ],
+      "radius": 0.3627,
+      "axis_estimate": [
+        0.0,
+        0.9997,
+        -0.0227
+      ],
+      "omega_rad_s": -153.17
+    },
+    "tyre_rear_right": {
+      "centre": [
+        3.44742,
+        0.76306,
+        0.35986
+      ],
+      "radius": 0.3627,
+      "axis_estimate": [
+        -0.0,
+        0.9997,
+        0.0227
+      ],
+      "omega_rad_s": -153.17
+    }
+  }
+}
