@@ -1,0 +1,62 @@
+FoamFile
+{
+    version 2.0;
+    format  ascii;
+    class   dictionary;
+    object  surfaceFeatureExtractDict;
+}
+
+body.stl
+{
+    extractionMethod extractFromSurface;
+    includedAngle    150;
+    writeObj         no;
+}
+front_wing.stl
+{
+    extractionMethod extractFromSurface;
+    includedAngle    150;
+    writeObj         no;
+}
+rear_wing.stl
+{
+    extractionMethod extractFromSurface;
+    includedAngle    150;
+    writeObj         no;
+}
+swan_neck.stl
+{
+    extractionMethod extractFromSurface;
+    includedAngle    150;
+    writeObj         no;
+}
+strakes.stl
+{
+    extractionMethod extractFromSurface;
+    includedAngle    150;
+    writeObj         no;
+}
+mirrors.stl
+{
+    extractionMethod extractFromSurface;
+    includedAngle    150;
+    writeObj         no;
+}
+brake_ducts_front.stl
+{
+    extractionMethod extractFromSurface;
+    includedAngle    150;
+    writeObj         no;
+}
+brake_ducts_rear.stl
+{
+    extractionMethod extractFromSurface;
+    includedAngle    150;
+    writeObj         no;
+}
+rear_structure.stl
+{
+    extractionMethod extractFromSurface;
+    includedAngle    150;
+    writeObj         no;
+}

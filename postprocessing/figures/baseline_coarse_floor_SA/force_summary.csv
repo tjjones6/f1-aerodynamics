@@ -1,0 +1,7 @@
+case,cells,iterations,coefficient,mean,std,std_error,drift,airshaper
+baseline_coarse_floor_SA,2393002,1-226,Cd,1.06712,0.12556,0.05513,-0.20862,0.9100
+baseline_coarse_floor_SA,2393002,1-226,Cl,-2.21511,0.47213,0.22497,0.85343,-2.4370
+baseline_coarse_floor_SA,2393002,1-226,Cl(f),-0.70373,0.11851,0.05257,0.18936,-0.8780
+baseline_coarse_floor_SA,2393002,1-226,Cl(r),-1.51137,0.36355,0.17317,0.66407,-1.5590
+baseline_coarse_floor_SA,2393002,1-226,FB,32.16212,2.60817,1.04529,3.97107,36.0000
+baseline_coarse_floor_SA,2393002,1-226,LD,2.06119,0.28576,0.11638,-0.40738,2.6780

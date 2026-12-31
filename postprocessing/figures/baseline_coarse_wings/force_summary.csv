@@ -1,0 +1,7 @@
+case,cells,iterations,coefficient,mean,std,std_error,drift,airshaper
+baseline_coarse_wings,3547689,1001-1500,Cd,0.87225,0.00517,0.00065,-0.00051,0.9100
+baseline_coarse_wings,3547689,1001-1500,Cl,-1.39287,0.02897,0.01100,0.03941,-2.4370
+baseline_coarse_wings,3547689,1001-1500,Cl(f),-0.54448,0.01295,0.00490,0.01613,-0.8780
+baseline_coarse_wings,3547689,1001-1500,Cl(r),-0.84839,0.02142,0.00828,0.02328,-1.5590
+baseline_coarse_wings,3547689,1001-1500,FB,39.09324,0.64311,0.25158,-0.05917,36.0000
+baseline_coarse_wings,3547689,1001-1500,LD,1.59692,0.03369,0.01265,-0.04426,2.6780

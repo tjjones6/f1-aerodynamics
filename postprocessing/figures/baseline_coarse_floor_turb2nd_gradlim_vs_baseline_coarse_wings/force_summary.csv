@@ -1,0 +1,13 @@
+case,cells,iterations,coefficient,mean,std,std_error,drift,airshaper
+baseline_coarse_floor_turb2nd_gradlim,2393002,501-1000,Cd,0.86366,0.00986,0.00407,-0.01346,0.9100
+baseline_coarse_floor_turb2nd_gradlim,2393002,501-1000,Cl,-1.38999,0.04075,0.01564,0.05360,-2.4370
+baseline_coarse_floor_turb2nd_gradlim,2393002,501-1000,Cl(f),-0.52198,0.02491,0.00560,0.01801,-0.8780
+baseline_coarse_floor_turb2nd_gradlim,2393002,501-1000,Cl(r),-0.86800,0.02834,0.01130,0.03559,-1.5590
+baseline_coarse_floor_turb2nd_gradlim,2393002,501-1000,FB,37.54728,1.25307,0.23349,0.15264,36.0000
+baseline_coarse_floor_turb2nd_gradlim,2393002,501-1000,LD,1.60930,0.03924,0.01237,-0.03694,2.6780
+baseline_coarse_wings,3547689,1001-1500,Cd,0.87225,0.00517,0.00065,-0.00051,0.9100
+baseline_coarse_wings,3547689,1001-1500,Cl,-1.39287,0.02897,0.01100,0.03941,-2.4370
+baseline_coarse_wings,3547689,1001-1500,Cl(f),-0.54448,0.01295,0.00490,0.01613,-0.8780
+baseline_coarse_wings,3547689,1001-1500,Cl(r),-0.84839,0.02142,0.00828,0.02328,-1.5590
+baseline_coarse_wings,3547689,1001-1500,FB,39.09324,0.64311,0.25158,-0.05917,36.0000
+baseline_coarse_wings,3547689,1001-1500,LD,1.59692,0.03369,0.01265,-0.04426,2.6780

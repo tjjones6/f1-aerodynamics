@@ -1,0 +1,37 @@
+FoamFile
+{
+    version 2.0;
+    format  ascii;
+    class   volVectorField;
+    object  U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+internalField   uniform (55.5556 0 0);
+
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"   // symmetry and processor patches
+    symmetry { type symmetryPlane; }
+    inlet    { type fixedValue; value $internalField; }
+    outlet   { type inletOutlet; inletValue uniform (0 0 0); value $internalField; }
+    farfield { type slip; }
+    ground   { type fixedValue; value $internalField; }
+    car      { type noSlip; }
+    "(tyre_front_right|rim_front_right)"
+    {
+        type   rotatingWallVelocity;
+        origin (0.0 0.80844 0.36261);
+        axis   (-0.0 0.9981 0.061);
+        omega  -151.95;
+        value  uniform (0 0 0);
+    }
+    "(tyre_rear_right|rim_rear_right)"
+    {
+        type   rotatingWallVelocity;
+        origin (3.44742 0.76306 0.35986);
+        axis   (-0.0 0.9997 0.0227);
+        omega  -153.17;
+        value  uniform (0 0 0);
+    }
+}

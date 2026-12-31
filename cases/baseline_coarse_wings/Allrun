@@ -1,0 +1,13 @@
+#!/bin/bash
+# Usage: ./Allrun     (run ./Allmesh first; rerun to continue from the last saved iteration)
+cd "${0%/*}" || exit 1
+[ -n "$WM_PROJECT" ] || source /usr/lib/openfoam/openfoam2312/etc/bashrc
+set -eo pipefail
+[ -d processor0/constant/polyMesh ] || { echo "No mesh: run ./Allmesh first"; exit 1; }
+np=$(foamDictionary -entry numberOfSubdomains -value system/decomposeParDict)
+if [ -z "$(ls -d processor0/[1-9]* 2>/dev/null)" ]; then
+    for p in processor*; do mkdir -p "$p/0"; cp 0.orig/* "$p/0/"; done
+    mpirun -np "$np" potentialFoam -parallel -initialiseUBCs > log.potentialFoam 2>&1
+fi
+mpirun -np "$np" simpleFoam -parallel >> log.simpleFoam 2>&1 || { tail -30 log.simpleFoam; exit 1; }
+python3 ../../scripts/summarise_forces.py .

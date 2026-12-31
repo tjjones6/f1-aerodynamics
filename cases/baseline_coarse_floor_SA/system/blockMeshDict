@@ -1,0 +1,35 @@
+FoamFile
+{
+    version 2.0;
+    format  ascii;
+    class   dictionary;
+    object  blockMeshDict;
+}
+
+// Half domain. y = 0 is the car centreline: this symmetryPlane does the "cut".
+scale 1;
+
+// Base cell 0.5 m. Every refinement level halves it, so changing these three
+// numbers scales the whole mesh. Set by ./Allmesh coarse, medium or fine.
+nx 42;
+ny 8;
+nz 8;
+
+vertices
+(
+    (-12 0 0) (30 0 0) (30 8 0) (-12 8 0)
+    (-12 0 8) (30 0 8) (30 8 8) (-12 8 8)
+);
+
+blocks ( hex (0 1 2 3 4 5 6 7) ($nx $ny $nz) simpleGrading (1 1 1) );
+
+edges ();
+
+boundary
+(
+    symmetry { type symmetryPlane; faces ( (0 1 5 4) ); }
+    ground   { type wall;  faces ( (0 3 2 1) ); }
+    inlet    { type patch; faces ( (0 4 7 3) ); }
+    outlet   { type patch; faces ( (1 2 6 5) ); }
+    farfield { type patch; faces ( (3 7 6 2) (4 5 6 7) ); }
+);

@@ -10,8 +10,10 @@ def main(args):
     r, s = residuals(case), solver_log(case)
     fig, ax = plt.subplots(2, 2, figsize=(DOUBLE, 4.8), sharex=True)
     ax = ax.ravel()
-    names = {"p": r"$p$", "Ux": r"$U_x$", "Uy": r"$U_y$", "Uz": r"$U_z$", "k": r"$k$", "omega": r"$\omega$"}
-    for i, group in enumerate((("p", "Ux", "Uy", "Uz"), ("k", "omega"))):
+    names = {"p": r"$p$", "Ux": r"$U_x$", "Uy": r"$U_y$", "Uz": r"$U_z$", "k": r"$k$", "omega": r"$\omega$",
+             "nuTilda": r"$\tilde{\nu}$"}
+    for i, group in enumerate((("p", "Ux", "Uy", "Uz"), ("k", "omega", "nuTilda"))):
+        group = [k for k in group if k in r]        # depends on the turbulence model
         for k, col, ls in zip(group, COLORS, STYLES):
             ax[i].semilogy(r["Time"], r[k], color=col, ls=ls, lw=1, label=names[k])
         ax[i].set_ylabel("Initial residual")
